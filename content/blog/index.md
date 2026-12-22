@@ -1,16 +1,9 @@
 ---
 title: "Blog"
+postArchiveTitle: "🗂️ Archive"
 date: 2023-11-19
 draft: false
 ---
-
-# 🗂️ Archive
-
-{{< recent-posts >}}
-
-Browse the [**complete list of posts**](/posts/).
-
-&nbsp;
 
 ## 🎓 Teaching materials & Presentations
 

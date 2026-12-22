@@ -1,0 +1,80 @@
+{{- /* The page bundle contains the top three models and relative RMSEs from
+       the SURE-AI note, in rank order, with one column per indicator. */ -}}
+{{- $data := .Page.Resources.Get "rankings.json" | transform.Unmarshal -}}
+<link rel="stylesheet" href="{{ (.Page.Resources.Get "rankings.css").RelPermalink }}">
+<figure id="model-ranking">
+  <figcaption id="ranking-title">Top three models by RMSE</figcaption>
+  <form hidden>
+    <fieldset>
+      <legend>Sample</legend>
+      <div>
+        <label><input type="radio" name="sample" value="Full" checked><span>Full sample</span></label>
+        <label><input type="radio" name="sample" value="Recessions"><span>Recessions</span></label>
+        <label><input type="radio" name="sample" value="Expansions"><span>Expansions</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Forecast horizon</legend>
+      <div>
+        {{- range slice 1 3 6 12 }}
+        <label><input type="radio" name="horizon" value="{{ . }}"{{ if eq . 12 }} checked{{ end }}><span>{{ . }} month{{ if gt . 1 }}s{{ end }}</span></label>
+        {{- end }}
+      </div>
+    </fieldset>
+    <fieldset id="ranking-basis" hidden>
+      <legend>Group by</legend>
+      <div>
+        <label><input type="radio" name="basis" value="origin"><span>Origin month</span></label>
+        <label><input type="radio" name="basis" value="horizon" checked><span>Target month</span></label>
+      </div>
+    </fieldset>
+  </form>
+  <noscript>Full sample, 12-month forecasts.</noscript>
+  <table aria-labelledby="ranking-title" aria-describedby="ranking-note">
+    <thead>
+      <tr>
+        <th scope="col">Rank</th>
+        {{- range $data.indicators }}<th scope="col">{{ . }}</th>{{ end }}
+      </tr>
+    </thead>
+    <tbody aria-live="polite">
+      {{- range $rank, $row := index $data.rankings "Full" "12" }}
+      <tr>
+        <th scope="row">{{ add $rank 1 }}</th>
+        {{- range $row }}
+        <td><span>{{ index . 0 }}</span> <data value="{{ index . 1 }}">{{ index . 1 }}</data></td>
+        {{- end }}
+      </tr>
+      {{- end }}
+    </tbody>
+  </table>
+  <p id="ranking-note">Evaluation sample: 1990-2024. RMSEs are relative to the one-factor dynamic factor model (1.000). Lower values indicate more accurate forecasts.</p>
+</figure>
+<script>
+(() => {
+  const rankings = {{ $data.rankings }};
+  const figure = document.getElementById("model-ranking");
+  const controls = figure.querySelector("form");
+  const rows = figure.querySelector("tbody").rows;
+
+  function showRanking() {
+    const { sample, horizon, basis } = controls.elements;
+    const fullSample = sample.value === "Full";
+    document.getElementById("ranking-basis").hidden = fullSample;
+    const group = fullSample ? "Full" : sample.value + "-" + basis.value;
+    rankings[group][horizon.value].forEach((row, i) => {
+      row.forEach(([model, score], j) => {
+        const cell = rows[i].cells[j + 1];
+        cell.querySelector("span").textContent = model;
+        const value = cell.querySelector("data");
+        value.value = score;
+        value.textContent = score;
+      });
+    });
+  }
+
+  controls.addEventListener("change", showRanking);
+  showRanking();
+  controls.hidden = false;
+})();
+</script>

@@ -1,0 +1,116 @@
+#spf-results {
+  border-bottom: 1.5px solid currentColor;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  background: transparent;
+}
+
+#spf-results caption {
+  padding-bottom: .75rem;
+  text-align: left;
+}
+
+#spf-results thead {
+  border-top: 1.5px solid currentColor;
+  background: transparent;
+}
+
+#spf-results tbody {
+  border-top: 1px solid var(--site-line);
+}
+
+#spf-results :is(th, td) {
+  border: 0;
+  padding: .5rem;
+  text-align: right;
+}
+
+#spf-results th:nth-child(-n+2) {
+  text-align: left;
+}
+
+#spf-results th[scope="row"] {
+  font-weight: normal;
+}
+
+#spf-results td[rowspan] {
+  font-weight: 600;
+}
+
+#spf-results span {
+  display: none;
+}
+
+#spf-notes {
+  margin: 0 0 1.25rem;
+  color: var(--site-muted);
+  font-size: .875rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+  #content .katex-display {
+    font-size: min(1em, 4.1vw);
+  }
+
+  /* Each sample has three columns, followed by its pair of test statistics. */
+  #spf-results, #spf-results caption {
+    display: block;
+  }
+
+  #spf-results thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #spf-results tbody {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-bottom: .6rem;
+    border-color: currentColor;
+  }
+
+  #spf-results tr {
+    display: contents;
+  }
+
+  #spf-results :is(th, td) {
+    grid-column: span 2;
+    padding: .3rem .25rem;
+  }
+
+  #spf-results th[scope="rowgroup"] {
+    grid-column: 1 / -1;
+    padding-top: .75rem;
+  }
+
+  #spf-results span {
+    display: block;
+    margin-bottom: .4rem;
+    color: var(--site-muted);
+    font-size: .875rem;
+    font-weight: 600;
+  }
+
+  #spf-results td[rowspan] {
+    grid-row: 4;
+    grid-column: span 3;
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-top: .35rem;
+    padding-top: .65rem;
+    border-top: 1px solid var(--site-line);
+  }
+
+  #spf-results td[rowspan] + td {
+    padding-left: 1rem;
+  }
+
+  #spf-results td:empty {
+    display: none;
+  }
+}

@@ -9,7 +9,7 @@ draft: false
 {{< research-entry kind="Journal article" year="2026" title="Robust forecast evaluation under extreme shocks" >}}
 F. Iacone and A. Viselli · *International Journal of Forecasting*
 
-[View the poster](/Poster-Macro26-Roma.pdf) · [Explore the platform](/dm-dashboard/#simulation)
+[Read the paper](https://www.sciencedirect.com/science/article/pii/S0169207026001093?via%3Dihub) · [View the poster](/Poster-Macro26-Roma.pdf) · [Explore the platform](/dm-dashboard/#simulation)
 {{< /research-entry >}}
 
 {{< research-entry kind="Journal article" year="2025" title="Comparing predictive ability in the presence of instability over a very short time" >}}

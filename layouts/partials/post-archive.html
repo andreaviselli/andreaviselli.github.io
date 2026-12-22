@@ -1,7 +1,7 @@
 {{- $posts := where .Site.RegularPages "Section" "posts" -}}
-{{- $posts = where $posts "Draft" false -}}
-<div class="archive-posts" aria-label="Recent posts">
-    {{- range first 10 $posts.ByDate.Reverse -}}
+<h1 id="{{ .Params.postArchiveTitle | anchorize }}">{{ .Params.postArchiveTitle }}</h1>
+<div class="archive-posts" aria-label="All posts">
+    {{- range $posts.ByDate.Reverse -}}
         <article class="archive-post">
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
             <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>

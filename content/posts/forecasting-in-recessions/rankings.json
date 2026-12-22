@@ -1,0 +1,116 @@
+{
+  "source": "https://www.sure-ai.no/news/best-on-average-best-in-a-recession/",
+  "indicators": ["Industrial production", "Nonfarm payroll employment", "PCE inflation", "Single-family housing starts"],
+  "rankings": {
+    "Full": {
+      "1": [
+        [["Timestral-209M", "0.759"], ["Chronos-2", "0.780"], ["XGBoost", "0.919"], ["Timestral-209M", "0.967"]],
+        [["Chronos-2", "0.765"], ["Timestral-209M", "0.788"], ["Random forest", "0.927"], ["Chronos-2", "0.968"]],
+        [["Random forest", "0.776"], ["Random forest", "0.806"], ["Timestral-209M", "0.942"], ["Random forest", "0.973"]]
+      ],
+      "3": [
+        [["Timestral-209M", "0.721"], ["Chronos-2", "0.860"], ["Timestral-209M", "0.909"], ["Random forest", "0.932"]],
+        [["Chronos-2", "0.728"], ["Timestral-209M", "0.878"], ["Chronos-2", "0.917"], ["Timestral-209M", "0.939"]],
+        [["Bayesian VAR (BVAR)", "0.778"], ["Random forest", "0.972"], ["XGBoost", "0.933"], ["Chronos-2", "0.946"]]
+      ],
+      "6": [
+        [["Timestral-209M", "0.718"], ["Chronos-2", "0.877"], ["Chronos-2", "0.889"], ["Random forest", "0.908064"]],
+        [["Bayesian VAR (BVAR)", "0.738"], ["Timestral-209M", "0.906"], ["Timestral-209M", "0.906"], ["Timestral-209M", "0.935590"]],
+        [["Chronos-2", "0.762"], ["One-factor DFM", "1.000"], ["Random forest", "0.940"], ["XGBoost", "0.936400"]]
+      ],
+      "12": [
+        [["Timestral-209M", "0.820"], ["Timestral-209M", "0.932"], ["Chronos-2", "0.911"], ["Random forest", "0.944"]],
+        [["Bayesian VAR (BVAR)", "0.897"], ["Chronos-2", "0.945"], ["Timestral-209M", "0.925"], ["Timestral-209M", "0.951"]],
+        [["DFM-AVG + K-nearest-neighbours", "0.913"], ["One-factor DFM", "1.000"], ["XGBoost", "0.973"], ["Chronos-2", "0.955"]]
+      ]
+    },
+    "Recessions-horizon": {
+      "1": [
+        [["DFM-AVG + Nadaraya-Watson", "0.960"], ["Chronos-2", "0.995"], ["Bayesian VAR (BVAR)", "0.928"], ["Random forest", "0.906"]],
+        [["DFM-AVG + K-nearest-neighbours", "0.971"], ["Factor-augmented autoregressive model", "0.997"], ["Chronos-2", "0.934"], ["XGBoost", "0.923"]],
+        [["Factor-augmented autoregressive model", "0.988"], ["DFM-AVG + Nadaraya-Watson", "0.998"], ["XGBoost", "0.969"], ["Timestral-209M", "0.931"]]
+      ],
+      "3": [
+        [["DFM-AVG + K-nearest-neighbours", "0.954"], ["DFM-AVG + Nadaraya-Watson", "0.985"], ["Chronos-2", "0.915"], ["Random forest", "0.823"]],
+        [["DFM-AVG + Nadaraya-Watson", "0.961"], ["DFM-AVG + K-nearest-neighbours", "0.987"], ["Neural network (MLP)", "0.976"], ["XGBoost", "0.834"]],
+        [["Factor-augmented autoregressive model", "0.985"], ["Chronos-2", "0.988"], ["One-factor DFM", "1.000"], ["Timestral-209M", "0.843"]]
+      ],
+      "6": [
+        [["DFM-AVG + Nadaraya-Watson", "0.903"], ["DFM-AVG + K-nearest-neighbours", "0.965"], ["One-factor DFM", "1.000"], ["Neural network (MLP)", "0.697"]],
+        [["DFM-AVG + K-nearest-neighbours", "0.911"], ["DFM-AVG + Nadaraya-Watson", "0.971"], ["Dynamic factor model (DFM-AVG)", "1.033"], ["Factor-augmented autoregressive model", "0.720"]],
+        [["Bayesian VAR (BVAR)", "0.938"], ["Timestral-209M", "0.977"], ["Random forest", "1.034"], ["Timestral-209M", "0.743"]]
+      ],
+      "12": [
+        [["Bayesian VAR (BVAR)", "0.827"], ["Bayesian VAR (BVAR)", "0.904"], ["One-factor DFM", "1.000"], ["Bayesian VAR (BVAR)", "0.604"]],
+        [["Timestral-209M", "0.864"], ["Factor-augmented autoregressive model", "0.916"], ["Dynamic factor model (DFM-AVG)", "1.088"], ["Chronos-2", "0.698"]],
+        [["DFM-AVG + Nadaraya-Watson", "0.868"], ["DFM-AVG + Nadaraya-Watson", "0.917"], ["Neural network (MLP)", "1.089"], ["Timestral-209M", "0.722"]]
+      ]
+    },
+    "Recessions-origin": {
+      "1": [
+        [["DFM-AVG + Nadaraya-Watson", "0.944"], ["Chronos-2", "0.993"], ["Bayesian VAR (BVAR)", "0.923"], ["Timestral-209M", "0.930935"]],
+        [["DFM-AVG + K-nearest-neighbours", "0.953"], ["Factor-augmented autoregressive model", "0.994"], ["Chronos-2", "0.924"], ["Random forest", "0.935505"]],
+        [["Factor-augmented autoregressive model", "0.958"], ["Neural network (MLP)", "0.996"], ["Neural network (MLP)", "0.966"], ["Factor-augmented autoregressive model", "0.935989"]]
+      ],
+      "3": [
+        [["Timestral-209M", "0.798"], ["DFM-AVG + Nadaraya-Watson", "0.971"], ["Chronos-2", "0.842"], ["Bayesian VAR (BVAR)", "0.874"]],
+        [["Bayesian VAR (BVAR)", "0.811"], ["Factor-augmented autoregressive model", "0.979"], ["Bayesian VAR (BVAR)", "0.996"], ["Dynamic factor model (DFM-AVG)", "0.876"]],
+        [["Chronos-2", "0.816"], ["DFM-AVG + K-nearest-neighbours", "0.986"], ["One-factor DFM", "1.000"], ["DFM-AVG + K-nearest-neighbours", "0.888"]]
+      ],
+      "6": [
+        [["Bayesian VAR (BVAR)", "0.680"], ["DFM-AVG + Nadaraya-Watson", "0.879"], ["Chronos-2", "0.873"], ["Bayesian VAR (BVAR)", "0.768"]],
+        [["Timestral-209M", "0.731"], ["DFM-AVG + K-nearest-neighbours", "0.931"], ["Random forest", "0.964"], ["Random forest", "0.849"]],
+        [["Chronos-2", "0.744"], ["Neural network (MLP)", "0.947"], ["Neural network (MLP)", "0.997"], ["XGBoost", "0.850"]]
+      ],
+      "12": [
+        [["Bayesian VAR (BVAR)", "0.673"], ["DFM-AVG + Nadaraya-Watson", "0.754"], ["Neural network (MLP)", "0.734"], ["Random forest", "0.828"]],
+        [["Factor-augmented autoregressive model", "0.730"], ["DFM-AVG + K-nearest-neighbours", "0.813"], ["Factor-augmented autoregressive model", "0.744"], ["Dynamic factor model (DFM-AVG)", "0.840"]],
+        [["DFM-AVG + Nadaraya-Watson", "0.783"], ["Factor-augmented autoregressive model", "0.851"], ["Random forest", "0.840"], ["DFM-AVG + Nadaraya-Watson", "0.870"]]
+      ]
+    },
+    "Expansions-horizon": {
+      "1": [
+        [["Chronos-2", "0.603"], ["Chronos-2", "0.352"], ["Timestral-209M", "0.884"], ["Timestral-209M", "0.975133"]],
+        [["Timestral-209M", "0.607"], ["Timestral-209M", "0.380"], ["Random forest", "0.885"], ["Chronos-2", "0.975136"]],
+        [["Random forest", "0.650"], ["Random forest", "0.450"], ["XGBoost", "0.894"], ["Bayesian VAR (BVAR)", "0.985225"]]
+      ],
+      "3": [
+        [["Chronos-2", "0.640"], ["Chronos-2", "0.800"], ["Timestral-209M", "0.816"], ["Neural network (MLP)", "0.965281"]],
+        [["Timestral-209M", "0.650"], ["Timestral-209M", "0.826"], ["XGBoost", "0.882"], ["Random forest", "0.965445"]],
+        [["Bayesian VAR (BVAR)", "0.726"], ["Random forest", "0.952"], ["Random forest", "0.916"], ["Timestral-209M", "0.968212"]]
+      ],
+      "6": [
+        [["Timestral-209M", "0.651"], ["Chronos-2", "0.840"], ["Timestral-209M", "0.779"], ["Random forest", "0.938"]],
+        [["Chronos-2", "0.674"], ["Timestral-209M", "0.884"], ["Chronos-2", "0.842"], ["XGBoost", "0.970"]],
+        [["Bayesian VAR (BVAR)", "0.680"], ["One-factor DFM", "1.000"], ["Random forest", "0.916"], ["Timestral-209M", "0.993"]]
+      ],
+      "12": [
+        [["Timestral-209M", "0.799"], ["Timestral-209M", "0.928"], ["Chronos-2", "0.890"], ["XGBoost", "0.979"]],
+        [["Dynamic factor model (DFM-AVG)", "0.898"], ["Chronos-2", "0.940"], ["Timestral-209M", "0.899"], ["Random forest", "0.981"]],
+        [["Chronos-2", "0.911"], ["One-factor DFM", "1.000"], ["Bayesian VAR (BVAR)", "0.955"], ["One-factor DFM", "1.000"]]
+      ]
+    },
+    "Expansions-origin": {
+      "1": [
+        [["Chronos-2", "0.622195"], ["Chronos-2", "0.333"], ["Random forest", "0.888"], ["Chronos-2", "0.973523"]],
+        [["Timestral-209M", "0.622331"], ["Timestral-209M", "0.339"], ["Timestral-209M", "0.890"], ["Timestral-209M", "0.974412"]],
+        [["Random forest", "0.662712"], ["Random forest", "0.440"], ["XGBoost", "0.894"], ["Random forest", "0.980338"]]
+      ],
+      "3": [
+        [["Timestral-209M", "0.699"], ["Chronos-2", "0.831"], ["Timestral-209M", "0.843"], ["Timestral-209M", "0.946097"]],
+        [["Chronos-2", "0.701"], ["Timestral-209M", "0.832"], ["XGBoost", "0.875"], ["Random forest", "0.946213"]],
+        [["Bayesian VAR (BVAR)", "0.769"], ["Random forest", "0.961"], ["Random forest", "0.888"], ["Neural network (MLP)", "0.950177"]]
+      ],
+      "6": [
+        [["Timestral-209M", "0.711"], ["Chronos-2", "0.864"], ["Timestral-209M", "0.820"], ["Timestral-209M", "0.919"]],
+        [["Bayesian VAR (BVAR)", "0.765"], ["Timestral-209M", "0.871"], ["Bayesian VAR (BVAR)", "0.874"], ["Chronos-2", "0.932"]],
+        [["Chronos-2", "0.770"], ["One-factor DFM", "1.000"], ["Chronos-2", "0.895"], ["Random forest", "0.933"]]
+      ],
+      "12": [
+        [["Timestral-209M", "0.835"], ["Timestral-209M", "0.910"], ["Bayesian VAR (BVAR)", "0.824"], ["Timestral-209M", "0.878"]],
+        [["Dynamic factor model (DFM-AVG)", "0.958"], ["Chronos-2", "0.956"], ["Timestral-209M", "0.856"], ["Chronos-2", "0.891"]],
+        [["DFM-AVG + K-nearest-neighbours", "0.978"], ["One-factor DFM", "1.000"], ["Chronos-2", "0.902"], ["Random forest", "0.967"]]
+      ]
+    }
+  }
+}

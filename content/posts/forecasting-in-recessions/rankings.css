@@ -1,0 +1,70 @@
+#model-ranking {
+  container-type: inline-size;
+  margin: 1.5rem 0;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--site-line);
+  border-radius: .6rem;
+  color: var(--site-ink);
+  background: #fff;
+  text-align: left;
+  font-size: .87rem;
+  line-height: 1.35;
+}
+
+[theme=dark] #model-ranking { background: #202b33; }
+#model-ranking figcaption { font-size: 1.05rem; font-weight: 700; }
+#model-ranking form:not([hidden]) { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin: 1rem 0; }
+#model-ranking fieldset { margin: 0; padding: 0; border: 0; min-width: 0; flex: 1 1 17rem; }
+#model-ranking legend { padding: 0; margin-bottom: .35rem; font-weight: 600; }
+#model-ranking fieldset div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem;
+  padding: .2rem;
+  border-radius: .4rem;
+  background: var(--site-paper);
+}
+#model-ranking label { position: relative; flex: auto; text-align: center; cursor: pointer; }
+#model-ranking input { position: absolute; opacity: 0; }
+#model-ranking label span { display: block; padding: .5rem .25rem; border-radius: .3rem; }
+#model-ranking input:checked + span { background: var(--site-teal); color: var(--site-paper); font-weight: 600; }
+#model-ranking input:focus-visible + span { outline: 2px solid var(--site-ink); outline-offset: 2px; }
+
+#model-ranking table {
+  width: 100%;
+  margin: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+#model-ranking table, #model-ranking thead { background: transparent; }
+#model-ranking th, #model-ranking td {
+  padding: .65rem .35rem;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: 0;
+  border-bottom: 1px solid var(--site-line);
+}
+#model-ranking thead th:first-child { width: 2.5rem; }
+#model-ranking thead th { vertical-align: bottom; color: var(--site-muted); font-size: .82rem; }
+#model-ranking tbody tr:first-child { color: var(--site-teal); font-weight: 700; }
+#model-ranking data { display: block; margin-top: .2rem; font-weight: 500; }
+#model-ranking data, #model-ranking #ranking-note { font-size: .81rem; color: var(--site-muted); }
+#model-ranking #ranking-note { margin: .8rem 0 0; }
+
+/* In a narrow column, show the three ranks side by side under each indicator. */
+@container (max-width: 36rem) {
+  #model-ranking table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #model-ranking :is(thead, tbody, tr) { display: contents; }
+  #model-ranking thead th:first-child { display: none; }
+  #model-ranking tbody th { width: auto; font-size: .8rem; padding: .3rem .25rem; }
+  #model-ranking tbody th::before { content: "Rank "; }
+  #model-ranking thead th { grid-column: 1 / -1; color: var(--site-ink); border: 0; }
+  #model-ranking :is(th, td):nth-child(2) { order: 1; }
+  #model-ranking :is(th, td):nth-child(3) { order: 2; }
+  #model-ranking :is(th, td):nth-child(4) { order: 3; }
+  #model-ranking :is(th, td):nth-child(5) { order: 4; }
+  #model-ranking td { font-size: .8rem; padding: 0 .25rem .6rem; }
+  #model-ranking data { font-size: .77rem; }
+}

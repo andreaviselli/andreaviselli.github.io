@@ -3,7 +3,7 @@
 {{- define "content" -}}
     {{- $params := .Scratch.Get "params" -}}
     <div class="page single special editorial-page page-{{ .Title | urlize }}">
-        {{- if ne .RelPermalink "/blog/" }}
+        {{- if not .Params.postArchiveTitle }}
         <div class="editorial-heading">
             {{- with .Params.kicker }}<p class="editorial-kicker">{{ . }}</p>{{ end -}}
             <h1 class="single-title">{{ .Title }}</h1>
@@ -11,6 +11,7 @@
         </div>
         {{- end }}
         <div class="content" id="content">
+            {{- if .Params.postArchiveTitle }}{{ partial "post-archive.html" . }}{{ end -}}
             {{- dict "Content" .Content "Ruby" $params.ruby "Fraction" $params.fraction "Fontawesome" $params.fontawesome | partial "function/content.html" | safeHTML -}}
         </div>
         {{- partial "comment.html" . -}}

@@ -264,6 +264,10 @@ article.page.single > .single-title {
   letter-spacing: -.025em;
 }
 
+article.page.single .post-meta .post-author {
+  display: none;
+}
+
 article.page.single > .content {
   font-size: 1.02rem;
   line-height: 1.7;
