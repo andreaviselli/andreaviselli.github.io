@@ -6,6 +6,12 @@ draft: false
 
 ## Publications
 
+{{< research-entry kind="Journal article" year="2026" title="Power play: how structural shocks drive European electricity markets" >}}
+F. Ravazzolo, L. Rossini, and A. Viselli · *Energy Economics*
+
+[Read the working paper](https://arxiv.org/abs/2611.37174) · [View the presentation](/PowerPlay-BdI26-Rome.pdf)
+{{< /research-entry >}}
+
 {{< research-entry kind="Journal article" year="2026" title="Robust forecast evaluation under extreme shocks" >}}
 F. Iacone and A. Viselli · *International Journal of Forecasting*
 
@@ -25,12 +31,6 @@ A. Viselli · University of Milan and University of Pavia
 {{< /research-entry >}}
 
 ## Working papers
-
-{{< research-entry kind="Working paper" title="Power Play: How Structural Shocks Drive European Electricity Markets" >}}
-F. Ravazzolo, L. Rossini, and A. Viselli
-
-[View the presentation](/PowerPlay-BdI26-Rome.pdf)
-{{< /research-entry >}}
 
 {{< research-entry kind="Working paper" title="Modeling European electricity market integration during turbulent times" >}}
 F. Ravazzolo, L. Rossini, and A. Viselli
